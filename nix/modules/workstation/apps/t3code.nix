@@ -8,12 +8,12 @@
 let
   agentPackages = inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system};
   # renovate: datasource=github-release-attachments depName=pingdotgg/t3code
-  releaseVersion = "v0.1.9";
+  releaseVersion = "v0.1.10";
   version = lib.removePrefix "v" releaseVersion;
 
   src = pkgs.fetchurl {
-    url = "https://github.com/pingdotgg/t3code/releases/download/${releaseVersion}/T3-Code-${version}-x86_64.AppImage";
-    hash = "sha256:d0ab56df3e338f242848435621297fd963a33715b0d8208dbf08399659572d81";
+    url = "https://github.com/pingdotgg/t3code/releases/download/${releaseVersion}/T3-Code-x86_64.AppImage";
+    hash = "sha256:7cded13c10757153901edddac9a2608b156f17445de506ef9ffdf73c01528d79";
   };
 
   appimageContents = pkgs.appimageTools.extractType2 {
