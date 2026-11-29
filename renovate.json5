@@ -7,6 +7,13 @@
   "nix": {
     "enabled": true,
   },
+  "hostRules": [
+    {
+      "hostType": "github",
+      "matchHost": "https://api.github.com/",
+      "token": "{{ secrets.NIX_GITHUB_TOKEN }}",
+    },
+  ],
   "customManagers": [
     {
       "customType": "regex",
