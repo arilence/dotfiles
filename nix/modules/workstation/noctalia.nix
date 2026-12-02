@@ -118,6 +118,11 @@ in
           ];
         };
 
+        widget.control-center = {
+          custom_image = "${../../assets/nixos-snowflake.svg}";
+          custom_image_colorize = true;
+        };
+
         widget.clock.format = "{:%a %b %-d %H:%M}";
 
         widget.niri-actions.type = "arilence/niri-actions:button";
