@@ -109,29 +109,6 @@
         "type": "github"
       }
     },
-    "hex": {
-      "inputs": {
-        "home-manager": [
-          "home-manager"
-        ],
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1796024488,
-        "narHash": "sha256-Kb1g0HtgYwruAsuw2Kbhr1LytAlT9u5+0FJyc/djpvc=",
-        "owner": "anomalyco",
-        "repo": "hex",
-        "rev": "7f2d576bc0e4a4146a4ce9ad197d502e8cb13a86",
-        "type": "github"
-      },
-      "original": {
-        "owner": "anomalyco",
-        "repo": "hex",
-        "type": "github"
-      }
-    },
     "home-manager": {
       "inputs": {
         "nixpkgs": [
@@ -428,7 +405,6 @@
     "root": {
       "inputs": {
         "disko": "disko",
-        "hex": "hex",
         "home-manager": "home-manager",
         "llm-agents": "llm-agents",
         "nixos-hardware": "nixos-hardware",
