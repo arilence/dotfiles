@@ -422,17 +422,32 @@ in
         "--ignore-gpu-blocklist"
       ];
     })
-    (discord-ptb.override {
-      # Fixes rendering/performance issues by forcing Wayland
-      commandLineArgs = lib.concatStringsSep " " [
-        "--ozone-platform=wayland"
-        "--enable-wayland-ime=true"
-        "--enable-features=WaylandWindowDecorations"
-        "--enable-gpu-rasterization"
-        "--enable-zero-copy"
-        "--ignore-gpu-blocklist"
-      ];
-    })
+    # Return to stable once its bundled ICU tzdata is 2026b or newer for Vancouver's permanent UTC−7.
+    (
+      let
+        discord = nixosUnstable.discord-ptb.override {
+          # Fixes rendering/performance issues by forcing Wayland
+          commandLineArgs = lib.concatStringsSep " " [
+            "--ozone-platform=wayland"
+            "--enable-wayland-ime=true"
+            "--enable-features=WaylandWindowDecorations"
+            "--enable-gpu-rasterization"
+            "--enable-zero-copy"
+            "--ignore-gpu-blocklist"
+          ];
+        };
+      in
+      discord.override {
+        # Remove once Nixpkgs fixes https://github.com/NixOS/nixpkgs/issues/587050.
+        unwrappedDiscord = discord.unwrappedDiscord.overrideAttrs (oldAttrs: {
+          postInstall = (oldAttrs.postInstall or "") + ''
+            substituteInPlace "$out/opt/DiscordPTB/resources/build_info.json" \
+              --replace-fail '"releaseChannel":' \
+              "\"disableUpdater\": true, \"localModulesRoot\": \"$out/opt/DiscordPTB/modules\", \"releaseChannel\":"
+          '';
+        });
+      }
+    )
     (prismLauncherWithExtraJdks [
       # Add JDK packages not already included by Prism Launcher here.
       # pkgs.jdk11
