@@ -195,6 +195,12 @@ in
       }
 
       window-rule {
+        match app-id="^zen-beta$" title="^Picture-in-Picture$"
+        open-maximized false
+        open-floating true
+      }
+
+      window-rule {
         match app-id="md.obsidian.Obsidian"
         open-maximized true
         open-focused true
