@@ -208,8 +208,11 @@ in
     restartUnits = [ "nix-daemon.service" ];
   };
 
-  # Enable networking
-  networking.networkmanager.enable = true;
+  networking = {
+    networkmanager.enable = true;
+    # NetworkManager owns DHCP across all interfaces, including those detected by Facter.
+    dhcpcd.enable = false;
+  };
 
   # Set your time zone.
   time.timeZone = "America/Vancouver";

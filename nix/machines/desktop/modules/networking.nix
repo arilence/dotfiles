@@ -1,4 +1,4 @@
-{ config, lib, ... }:
+{ lib, ... }:
 
 {
   options.arilence.networking.primaryInterface = lib.mkOption {
@@ -7,13 +7,8 @@
   };
 
   config = {
-    arilence.networking.primaryInterface = "eno1";
+    arilence.networking.primaryInterface = "enp6s0";
 
-    networking = {
-      hostName = "anthony-desktop";
-
-      # NetworkManager manages DHCP for the primary interface.
-      interfaces.${config.arilence.networking.primaryInterface}.useDHCP = false;
-    };
+    networking.hostName = "anthony-desktop";
   };
 }
