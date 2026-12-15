@@ -53,7 +53,6 @@ in
     ./apps/neovim
     ./apps/onepassword.nix
     ./apps/pia.nix
-    ./apps/t3code.nix
     ./apps/vicinae.nix
     # ./apps/wsf.nix # Re-enable this once it has support for Niri
     ./apps/zen-browser.nix

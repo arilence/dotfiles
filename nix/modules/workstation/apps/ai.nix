@@ -11,6 +11,7 @@ in
     agentPackages.fx
     agentPackages.opencode
     agentPackages.pi
+    agentPackages.t3code-desktop
     pkgs.nixosUnstable.github-cli
   ];
 }
