@@ -85,7 +85,7 @@ in
             "zen-beta"
             "kitty"
             "t3code"
-            "obsidian"
+            "md.obsidian.Obsidian"
             "spotify"
           ];
           show_running = true;
