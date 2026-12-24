@@ -84,11 +84,12 @@ in
     # And removes the warning "download buffer is full; consider increasing the 'download-buffer-size' setting"
     download-buffer-size = 536870912; # 512 MiB
 
+    # Prefer cache.nixos.org (priority 40) when both caches have the same store path.
     extra-substituters = [
-      "https://cache.numtide.com"
-      "https://nix-community.cachix.org"
-      "https://noctalia.cachix.org"
-      "https://vicinae.cachix.org"
+      "https://cache.numtide.com?priority=50"
+      "https://nix-community.cachix.org?priority=50"
+      "https://noctalia.cachix.org?priority=50"
+      "https://vicinae.cachix.org?priority=50"
     ];
     extra-trusted-public-keys = [
       "niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g="
