@@ -148,7 +148,13 @@ in
         if command -v zmx &> /dev/null \
           && command -v fzf &> /dev/null \
           && [[ -z "$ZMX_SESSION" && "''${ZMX_AUTO_ATTACH:-0}" == 1 ]]; then
-          __zmx_attach_prompt && exit
+          # Wait until zsh can give fzf the terminal, before direnv runs.
+          __zmx_auto_attach() {
+            precmd_functions=( "''${(@)precmd_functions:#__zmx_auto_attach}" )
+            __zmx_attach_prompt && exit
+            return 0
+          }
+          precmd_functions=( __zmx_auto_attach "''${precmd_functions[@]}" )
         fi
       '';
     };
