@@ -6,8 +6,16 @@
   ...
 }:
 let
-  desktopWallpaper = ../../assets/wallpaper.png;
+  lightWallpaper = ../../assets/wallpaper.png;
+  darkWallpaper = ../../assets/wallpaper-dark.png;
   noctaliaPackage = inputs.noctalia.packages.${pkgs.stdenv.hostPlatform.system}.default;
+  noctalia = lib.getExe noctaliaPackage;
+  setWallpaper = ''
+    case "''${NOCTALIA_THEME_MODE:-$(${noctalia} msg theme-mode-get)}" in
+      light) ${noctalia} msg wallpaper-set ${lightWallpaper} ;;
+      dark) ${noctalia} msg wallpaper-set ${darkWallpaper} ;;
+    esac
+  '';
 in
 {
   imports = [
@@ -184,7 +192,7 @@ in
 
         # TODO: should we handle starting these services inside their respective services file?
         hooks.started = [
-          "${lib.getExe noctaliaPackage} msg wallpaper-set ${desktopWallpaper}"
+          setWallpaper
           "${pkgs.systemd}/bin/systemctl --user start easyeffects.service"
           "${pkgs.systemd}/bin/systemctl --user start 1password.service"
           "${pkgs.systemd}/bin/systemctl --user start kopia-ui.service"
@@ -193,12 +201,14 @@ in
           "${pkgs.systemd}/bin/systemctl --user start handy.service"
         ];
 
+        hooks.theme_mode_changed = setWallpaper;
+
         location.auto_locate = false;
         weather.enabled = false;
 
         wallpaper = {
           enabled = true;
-          default.path = "${desktopWallpaper}";
+          default.path = "${lightWallpaper}";
         };
       };
     };
