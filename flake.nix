@@ -1,15 +1,17 @@
 {
   inputs = {
-    # Change the value of nixpkgs.url to set the NixOS version
-    # List of available versions: https://channels.nixos.org/
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    # Upgrade NixOS and Home Manager together. Renovate can mistake a transitive
+    # nixpkgs node for ours. Check that the Dependency Dashboard shows the stable
+    # branch for nixpkgs before relying on automatic release upgrades.
+    # https://github.com/renovatebot/renovate/pull/45258
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
 
     # Prefer to use nixOS-unstable when adding a package that's not yet available in stable nixpkgs.
     # nixPKGS-unstable is closer to the master branch and therefore has less rigorous testing.
     nixos-unstable.url = "github:NixOS/nixpkgs/nixos-unstable"; # <- prefer this one when unsure.
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
 
-    home-manager.url = "github:nix-community/home-manager/release-26.05";
+    home-manager.url = "github:nix-community/home-manager/release-26.11";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
 
     vicinae-extensions.url = "github:vicinaehq/extensions";
