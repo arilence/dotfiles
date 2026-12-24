@@ -8,6 +8,7 @@
 let
   zmx-session = import ./zmx { inherit pkgs; };
   kittyThemes = "${pkgs.kitty-themes}/share/kitty-themes/themes";
+  resizeKitten = "${config.home-manager.users.anthony.xdg.dataHome}/nvim/site/pack/core/opt/backend-kitty/kitten/relative_resize.py";
   alabasterLightOverrides = ''
     # Override the Alabaster light theme's default colours for better contrast.
     color7 #454545
@@ -90,10 +91,6 @@ in
         tab_bar_margin_color #eeeeea
       '';
 
-      "kitty/neighboring_window.py".source =
-        "${pkgs.vimPlugins.smart-splits-nvim}/kitty/neighboring_window.py";
-      "kitty/relative_resize.py".source = "${pkgs.vimPlugins.smart-splits-nvim}/kitty/relative_resize.py";
-      "kitty/split_window.py".source = "${pkgs.vimPlugins.smart-splits-nvim}/kitty/split_window.py";
       "kitty/toggle_tab_bar.py".text = ''
         from kitty.boss import Boss
         from kitty.constants import is_wayland
@@ -198,10 +195,10 @@ in
         "ctrl+j" = "neighboring_window down";
         "ctrl+k" = "neighboring_window up";
         "ctrl+l" = "neighboring_window right";
-        "alt+h" = "kitten relative_resize.py left 3";
-        "alt+j" = "kitten relative_resize.py down 3";
-        "alt+k" = "kitten relative_resize.py up 3";
-        "alt+l" = "kitten relative_resize.py right 3";
+        "alt+h" = "kitten ${resizeKitten} left 3";
+        "alt+j" = "kitten ${resizeKitten} down 3";
+        "alt+k" = "kitten ${resizeKitten} up 3";
+        "alt+l" = "kitten ${resizeKitten} right 3";
       };
 
       extraConfig = ''

@@ -13,6 +13,9 @@ vim.pack.add({
   "git@github.com:saghen/blink.lib",
   "git@github.com:saghen/blink.cmp",
 
+  -- Kitty pane navigation and resizing
+  "git@github.com:smart-splits-nvim/backend-kitty",
+
   -- Collection of QoL Plugins
   "git@github.com:folke/snacks.nvim",
 

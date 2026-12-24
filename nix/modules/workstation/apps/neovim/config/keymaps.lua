@@ -28,6 +28,7 @@ map("v", ">", ">gv")
 
 -- Moving between splits (requires smart-splits.nvim plugin)
 local smart_splits = require("smart-splits")
+smart_splits.setup({ mux = { backend = "smart-splits-backend-kitty" } })
 map("n", "<C-h>", smart_splits.move_cursor_left, { desc = "Move to left split", noremap = true })
 map("n", "<C-j>", smart_splits.move_cursor_down, { desc = "Move to lower split", noremap = true })
 map("n", "<C-k>", smart_splits.move_cursor_up, { desc = "Move to upper split", noremap = true })
