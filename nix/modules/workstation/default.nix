@@ -103,14 +103,9 @@ in
     consoleLogLevel = 3;
     tmp.cleanOnBoot = true;
 
-    initrd = {
-      systemd.enable = true;
-      verbose = false;
-
-      # Better SSD performance. The name must match the shared single-disk
-      # layout used by each workstation host.
-      luks.devices."crypted".bypassWorkqueues = true;
-    };
+    # Better SSD performance. The name must match the shared single-disk
+    # layout used by each workstation host.
+    initrd.luks.devices."crypted".bypassWorkqueues = true;
 
     kernelParams = [
       "quiet"
