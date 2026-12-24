@@ -1,4 +1,4 @@
-{ pkgs, inputs, ... }:
+{ lib, pkgs, ... }:
 
 {
   virtualisation.libvirtd = {
@@ -10,6 +10,13 @@
       swtpm.enable = true;
     };
   };
+
+  # We only use QEMU/KVM, and Nixpkgs blocks Cloud Hypervisor 53.1 due to GHSA-v7p5-939x-236r.
+  systemd.services.virtchd = lib.mkForce { enable = false; };
+  systemd.sockets.virtchd.enable = false;
+  systemd.sockets.virtchd-admin.enable = false;
+  systemd.sockets.virtchd-ro.enable = false;
+
   programs.virt-manager.enable = true;
 
   # TODO: make username configurable
