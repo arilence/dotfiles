@@ -655,6 +655,7 @@ in
         programs.fzf = {
           enable = true;
           enableZshIntegration = true;
+          historyWidget.zsh.command = "";
           defaultCommand = "FZF_CTRL_T_COMMAND='' fd --type f";
         };
 
