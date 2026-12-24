@@ -14,7 +14,6 @@
 
   home-manager.users.anthony.programs.neovim = {
     enable = true;
-    package = pkgs.nixosUnstable.neovim-unwrapped;
     defaultEditor = true;
     withRuby = true;
     withPython3 = true;
