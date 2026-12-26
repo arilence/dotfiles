@@ -18,8 +18,24 @@ let
   primaryModifier = lib.strings.toLower config.arilence.workstation.keybindings.primaryModifier;
 in
 {
+  sops.secrets.kitty-remote-control-password = {
+    owner = "anthony";
+    mode = "0400";
+  };
+
+  sops.templates.kitty-remote-control = {
+    owner = "anthony";
+    mode = "0400";
+    content = ''
+      remote_control_password "${config.sops.placeholder.kitty-remote-control-password}" ls action focus-window resize-window goto-layout launch set-user-vars focus-tab
+    '';
+  };
+
   home-manager.users.anthony = {
     xdg.configFile = {
+      "kitty/rc-pass".source =
+        config.home-manager.users.anthony.lib.file.mkOutOfStoreSymlink config.sops.secrets.kitty-remote-control-password.path;
+
       "kitty/open-actions.conf".text = ''
         protocol file
         fragment_matches ^[0-9]+$
@@ -146,7 +162,7 @@ in
       };
 
       settings = {
-        allow_remote_control = true;
+        allow_remote_control = "password";
         clear_all_shortcuts = true;
         cursor_shape = "block";
         disable_ligatures = "always";
@@ -202,6 +218,8 @@ in
       };
 
       extraConfig = ''
+        include ${config.sops.templates.kitty-remote-control.path}
+
         # Conditionally enable/disable shortcuts using smart-splits.nvim
         map --when-focus-on var:IS_NVIM ctrl+h
         map --when-focus-on var:IS_NVIM ctrl+j

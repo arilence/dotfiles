@@ -33,6 +33,52 @@ require("tokyonight").setup({
 vim.cmd.colorscheme("tokyonight")
 
 -----
+-- Kitty pane navigation and resizing
+local kitty_active = false
+local function setup_kitty()
+  if vim.env.ZMX_SESSION then
+    -- The editor can outlive the terminal. Refresh the socket and its key together.
+    local result = vim.system({ "zmx", "print-env", "." }, { text = true }):wait(1000)
+    if result.code ~= 0 then
+      return
+    end
+    for line in vim.gsplit(result.stdout, "\n") do
+      local key, value = line:match("^(KITTY_[A-Z_]+)=(.*)$")
+      if key then
+        vim.env[key] = value
+      elseif line:match("^%-KITTY_[A-Z_]+$") then
+        vim.env[line:sub(2)] = nil
+      end
+    end
+  end
+
+  if not vim.env.KITTY_LISTEN_ON or not vim.env.KITTY_PUBLIC_KEY then
+    return
+  end
+  local config_home = vim.env.XDG_CONFIG_HOME or vim.fn.expand("~/.config")
+  local path = (vim.env.KITTY_CONFIG_DIRECTORY or config_home .. "/kitty") .. "/rc-pass"
+  local password = vim.fn.filereadable(path) == 1 and vim.fn.readfile(path, "", 1)[1]
+  if not password or password == "" then
+    vim.notify_once("Kitty remote control password unavailable", vim.log.levels.WARN)
+    return
+  end
+  local kitty = require("smart-splits-backend-kitty")
+  kitty.setup({ password = password })
+  if kitty_active then
+    -- The new Kitty window needs IS_NVIM even though the editor never exited.
+    kitty.activate()
+  else
+    require("smart-splits").setup({ mux = { backend = "smart-splits-backend-kitty" } })
+    kitty_active = true
+  end
+end
+
+setup_kitty()
+if vim.env.ZMX_SESSION then
+  vim.api.nvim_create_autocmd({ "FocusGained", "VimResume" }, { callback = setup_kitty })
+end
+
+-----
 -- Code Completion
 require('blink.cmp').setup({
   keymap = {

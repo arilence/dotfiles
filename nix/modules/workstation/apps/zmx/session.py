@@ -244,19 +244,21 @@ class Sessions:
         title = base64.b64encode(session.title.encode()).decode()
         self.run("print", session.name, f"\x1b]1337;SetUserVar=zmx_title={title}\x07")
 
-    def pane_target(self):
-        address = self.env.get("KITTY_LISTEN_ON", "")
-        window = self.env.get("KITTY_WINDOW_ID", "")
+    def kitty_env(self):
+        env = self.native_env.copy()
         if current := self.env.get("ZMX_SESSION"):
-            # Session environments can retain the first client's Kitty IDs.
-            address = (
-                self.run("print-env", current, "KITTY_LISTEN_ON").strip() or address
-            )
-            window = self.run("print-env", current, "KITTY_WINDOW_ID").strip() or window
-        return address, window
+            # The shell can outlive Kitty. Take the socket, window and key from one client.
+            for line in self.run("print-env", current).splitlines():
+                key, _, value = line.partition("=")
+                if key.startswith("-KITTY_"):
+                    env.pop(key[1:], None)
+                elif key.startswith("KITTY_"):
+                    env[key] = value
+        return env
 
-    def set_pane(self, target, session):
-        address, window = target
+    def set_pane(self, env, session):
+        address = env.get("KITTY_LISTEN_ON")
+        window = env.get("KITTY_WINDOW_ID")
         if not address or not window:
             return
         values = (
@@ -291,6 +293,7 @@ class Sessions:
                 f"id:{window}",
                 *args,
             ],
+            env=env,
             capture_output=True,
             text=True,
             timeout=5,
@@ -303,22 +306,23 @@ class Sessions:
 
     def attach(self, name, **options):
         session = self.ensure(name, **options)
-        target = self.pane_target()
+        env = self.kitty_env()
         result = 1
         try:
-            self.set_pane(target, session)
-            result = subprocess.call([ZMX, "attach", session.name], env=self.native_env)
+            self.set_pane(env, session)
+            result = subprocess.call([ZMX, "attach", session.name], env=env)
             return result
         finally:
             if not self.env.get("ZMX_SESSION"):
-                self.set_pane(target, None)
+                self.set_pane(env, None)
             elif result:
-                self.set_pane(target, self.require("."))
+                self.set_pane(env, self.require("."))
 
     def launch(self, name, *, cwd=None):
         session = self.ensure(name, cwd=cwd)
+        env = self.kitty_env()
         args = [KITTEN, "@"]
-        if address := self.pane_target()[0]:
+        if address := env.get("KITTY_LISTEN_ON"):
             args.extend(["--to", address])
         focused = subprocess.run(
             [
@@ -327,6 +331,7 @@ class Sessions:
                 "--match",
                 f"var:zmx_session_id={self.metadata(session)['zmx_session_id']}",
             ],
+            env=env,
             capture_output=True,
             timeout=5,
         )
@@ -359,7 +364,7 @@ class Sessions:
                     session.name,
                 ]
             )
-            return subprocess.call(command)
+            return subprocess.call(command, env=env)
         return 0
 
     def display(self, name):

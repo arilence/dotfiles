@@ -68,6 +68,9 @@ in
   ];
 
   home-manager.users.anthony = {
+    # ZMX_TRACK_ENV replaces the defaults. Keep the public key paired with its Kitty socket.
+    programs.kitty.environment.ZMX_TRACK_ENV = "DISPLAY,SSH_AUTH_SOCK,SSH_AGENT_PID,SSH_CONNECTION,WINDOWID,XAUTHORITY,KITTY_LISTEN_ON,KITTY_PID,KITTY_WINDOW_ID,KITTY_PUBLIC_KEY";
+
     programs.zsh = {
       shellAliases = {
         t = "zmx";
