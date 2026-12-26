@@ -163,6 +163,14 @@ in
           sidebar = "full";
           sidebar_section = "full";
           hidden_tabs = [ "monitor" ];
+          shortcuts = [
+            { type = "wifi"; }
+            { type = "bluetooth"; }
+            { type = "caffeine"; }
+            { type = "nightlight"; }
+            { type = "dark_mode"; }
+            { type = "power_profile"; }
+          ];
         };
 
         lockscreen = {
