@@ -15,6 +15,13 @@
   # Better performance in Wine and Proton applications
   boot.kernelModules = [ "ntsync" ];
 
+  hardware.xone.enable = true;
+
+  # Use the wireless pairing fixes from unstable with the system kernel.
+  boot.kernelPackages = pkgs.linuxPackages.extend (final: _: {
+    xone = (pkgs.nixosUnstable.linuxPackagesFor final.kernel).xone;
+  });
+
   programs.steam = lib.mkMerge [
     {
       enable = true;
